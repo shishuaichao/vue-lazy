@@ -1,11 +1,13 @@
 <script setup lang="ts">
 // import HelloWorld from './components/HelloWorld.vue'
 import lazy from './components/lazy.vue'
+import langPressShowAll from './components/langPressShowAll.vue';
 </script>
 
 <template>
   <!-- <HelloWorld msg="Vite + Vue" /> -->
   <lazy></lazy>
+   <!-- <langPressShowAll></langPressShowAll> -->
 </template>
 
 <style scoped>
