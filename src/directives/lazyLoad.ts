@@ -1,5 +1,6 @@
 // directives/lazyLoad.js（纯JS，Vue3直接用，无任何冗余）
-
+const loadingImg = '/src/assets/loading.gif'
+const errorImg = '/src/assets/default.png'
 const lazyLoad = {
   mounted(el, binding) {
     // 1. 核心：存储真实地址，清空原src（关键，实现懒加载）
@@ -32,7 +33,7 @@ const lazyLoad = {
       transform: translate(-50%, -50%);
       width: 40px;
       height: 40px;
-      background: url(/src/assets/loading.gif) no-repeat center;
+      background: url(${loadingImg}) no-repeat center;
       background-size: 100% 100%;
       pointer-events: none;
       z-index: 1;
@@ -56,7 +57,7 @@ const lazyLoad = {
         // 加载失败
         el.onerror = () => {
           loadingBox.remove(); // 移除loading
-          el.src = '/src/assets/default.jpg'
+          el.src = errorImg
         };
       }
     });

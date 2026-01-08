@@ -2,13 +2,16 @@
 import { ref } from 'vue'
 const imgList = ref([
     'https://fastly.jsdelivr.net/npm/@vant/assets/apple-1.jpeg',
+    'https://fastly.jsdelivr.net/npm/@vant/assets/apple-2.jpeg',
+    'https://fastly.jsdelivr.net/npm/@vant/assets/apple-3.jpeg',
     'https://fastly.jsdelivr.net/npm/@vant/assets/apple-4.jpeg',
     'https://fastly.jsdelivr.net/npm/@vant/assets/apple-5.jpeg',
-    'https://fastly.jsdelivr.net/npm/@vant/assets/apple-63.jpeg',
+    'https://fastly.jsdelivr.net/npm/@vant/assets/apple-6.jpeg',
     'https://fastly.jsdelivr.net/npm/@vant/assets/apple-7.jpeg',
     'https://fastly.jsdelivr.net/npm/@vant/assets/apple-8.jpeg',
-    'https://fastly.jsdelivr.net/npm/@vant/assets/apple-22.jpeg',
     'https://fastly.jsdelivr.net/npm/@vant/assets/apple-31.jpeg',
+    'https://fastly.jsdelivr.net/npm/@vant/assets/apple-32.jpeg',
+    'https://fastly.jsdelivr.net/npm/@vant/assets/apple-33.jpeg',
 ])
 </script>
 
@@ -23,7 +26,7 @@ const imgList = ref([
 .img_box {
     width: 100vw;
     height: 200px;
-    border: 6px solid #666;
+    border: 2px solid #666;
     margin-bottom: 40px;
     box-sizing: border-box;
     overflow: hidden;
