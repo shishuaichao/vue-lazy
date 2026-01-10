@@ -7,7 +7,7 @@ defineProps<{ msg: string }>()
 
 // const count = ref(3)
 // const iconTipsRef = ref<InstanceType<typeof iconTips>>()
-const iconTipsRef = ref(undefined)
+// const iconTipsRef = ref(undefined)
 // 伪循环：永远拿不到有效尺寸
 let count = 0;
 const checkDom = () => {
@@ -33,21 +33,21 @@ setTimeout(() => {
 
 onMounted(() => {
   // checkDom();
-  iconTipsRef.value.init(['sss'])
+  // iconTipsRef.value.init(['sss'])
 })
 </script>
 
 <template>
-  <van-skeleton title :row="3" v-if="showSkeleton" />
+  <!-- <van-skeleton title :row="3" v-if="showSkeleton" /> -->
   <h2 ref="titleRef" id="h2">{{ msg }}</h2>
   <Button>{{ msg }}</Button>
   <!-- <Rate v-model="count"></Rate> -->
-  <iconTips ref="iconTipsRef"></iconTips>
-  <iconTips></iconTips>
-  <iconTips></iconTips>
-  <iconTips></iconTips>
-  <iconTips></iconTips>
-  <iconTips></iconTips>
+  <iconTips msg="1"></iconTips>
+  <iconTips msg="2"></iconTips>
+  <iconTips msg="3"></iconTips>
+  <iconTips msg="4"></iconTips>
+  <iconTips msg="5"></iconTips>
+  <iconTips msg="6"></iconTips>
 </template>
 
 <style scoped>

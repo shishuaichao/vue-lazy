@@ -1,12 +1,17 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, unref } from 'vue'
 import { useClickAway } from '@vant/use'
-
+let props = defineProps({
+    msg: {
+        type: String,
+        default: 'iconTips'
+    }
+})
 const iconRef = ref(undefined)
 const showIcon = ref(false)
-useClickAway(iconRef, () => {
-    showIcon.value = false
-})
+// useClickAway(iconRef, () => {
+//     showIcon.value = false
+// })
 const iconClick = () => {
     showIcon.value = !showIcon.value
 }
@@ -17,6 +22,14 @@ const init = (num: string[]) => {
     console.log('num', num)
     return num
 }
+document.addEventListener('click', (e) => {
+    const el = unref(iconRef)
+    console.log('document click', el, props.msg)
+    if (el && !el.contains(e.target)) {
+        showIcon.value = false
+    }
+})
+
 defineExpose({
     init
 })
@@ -25,7 +38,7 @@ export type { expose };
 
 <template>
   <div class="flex" ref="iconRef">
-    <div class="icon" @click="iconClick">☆</div>
+    <div class="icon" @click="iconClick">☆{{ props.msg }}</div>
     <div class="desc" v-if="showIcon">这是一段描述文本</div>
   </div>
 </template>
